@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз для моей Каролиночки</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #e6f7ff, #b3e0ff);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(179, 224, 255, 0.5);
+            border: 2px solid #b3e0ff;
+            max-width: 600px;
+            margin: 10px 10px 10px 10px;
+        }
+
+        h2 {
+            color: #4da6ff;
+            margin-bottom: 40px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(77, 166, 255, 0.2);
+        }
+
+        .button {
+            background: linear-gradient(45deg, #4da6ff, #80c1ff);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(77, 166, 255, 0.3);
+            font-family: 'Georgia', serif;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 166, 255, 0.4);
+            background: linear-gradient(45deg, #3399ff, #66b3ff);
+        }
+
+        .compliment {
+            margin-top: 40px;
+            font-size: 2em;
+            color: #3399ff;
+            min-height: 100px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            font-weight: bold;
+            line-height: 1.4;
+            text-shadow: 1px 1px 2px rgba(51, 153, 255, 0.2);
+        }
+
+        .show {
+            opacity: 1;
+        }
+
+        .decoration {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .heart {
+            position: absolute;
+            color: #4da6ff;
+            font-size: 24px;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            border: 2px solid #b3e0ff;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #4da6ff;
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        @keyframes gentle-pulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        @keyframes float-heart {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(10px, -15px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-5px, -25px) rotate(-3deg);
+            }
+            75% {
+                transform: translate(8px, -10px) rotate(2deg);
+            }
+        }
+
+        .float {
+            animation: float-heart 8s ease-in-out infinite;
+        }
+
+        .pulse {
+            animation: gentle-pulse 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Никаких слез!!! )) Выше нос, жизнь только начинается!</h2>
+    <button class="button" onclick="showCompliment()">А теперь нажми сюда, принцесса</button>
+    <div class="compliment" id="compliment"></div>
+</div>
+
+<script>
+    const compliments = [
+        "красивая",
+        "умная",
+        "нежная",
+        "заботливая",
+        "стильная",
+        "талантливая",
+        "обаятельная",
+        "грациозная",
+        "лучезарная",
+        "очаровательная",
+        "неповторимая",
+        "восхитительная",
+        "изумительная",
+        "прекрасная",
+        "великолепная",
+        "божественная",
+        "неотразимая",
+        "ослепительная",
+        "пленительная",
+        "чарующая",
+        "элегантная",
+        "утонченная",
+        "романтичная",
+        "мечтательная",
+        "вдохновляющая",
+        "загадочная",
+        "игривая",
+        "незабываемая",
+        "сияющая",
+        "теплая",
+        "добрая",
+        "чуткая",
+        "понимающая",
+        "надежная",
+        "поддерживающая",
+        "внимательная",
+        "отзывчивая",
+        "щедрая",
+        "бескорыстная",
+        "проницательная",
+        "смелая",
+        "решительная",
+        "сильная",
+        "независимая",
+        "уверенная",
+        "страстная",
+        "энергичная",
+        "жизнерадостная",
+        "оптимистичная",
+        "веселая",
+        "озорная",
+        "непредсказуемая",
+        "увлекательная",
+        "интересная",
+        "разносторонняя",
+        "творческая",
+        "артистичная",
+        "романтичная",
+        "чувственная",
+        "нежная",
+        "ласковая",
+        "заботливая",
+        "хозяйственная",
+    ];
+
+    function showCompliment() {
+        const complimentElement = document.getElementById('compliment');
+        const randomIndex = Math.floor(Math.random() * compliments.length);
+        const randomCompliment = compliments[randomIndex];
+        const button = document.querySelector('.button');
+        complimentElement.textContent = `Каролиночка, ты самая ${randomCompliment}! 💙`;
+        complimentElement.classList.add('show');
+        button.textContent = "Можешь еще понажимать!";
+        setTimeout(() => {
+            complimentElement.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                complimentElement.style.transform = 'scale(1)';
+            }, 200);
+        }, 100);
+    }
+
+    function createDecorations() {
+        const decorations = [
+            { type: 'heart', count: 15 },
+            { type: 'bubble', count: 10 },
+            { type: 'sparkle', count: 20 }
+        ];
+
+        decorations.forEach(decor => {
+            for (let i = 0; i < decor.count; i++) {
+                const element = document.createElement('div');
+
+                if (decor.type === 'heart') {
+                    element.className = 'heart float'; // Добавляем класс float для плавания
+                    element.innerHTML = '💙';
+                    element.style.fontSize = `${Math.random() * 20 + 15}px`;
+                    element.style.left = `${Math.random() * 100}vw`;
+                    element.style.top = `${Math.random() * 100}vh`;
+
+                    const duration = Math.random() * 6 + 6;
+                    const delay = Math.random() * 5;
+                    element.style.animationDuration = `${duration}s`;
+                    element.style.animationDelay = `${delay}s`;
+
+                    if (i % 3 === 0) {
+                        element.classList.add('pulse');
+                    }
+                }
+                else if (decor.type === 'bubble') {
+                    element.className = 'bubble';
+                    const size = Math.random() * 60 + 30;
+                    element.style.width = `${size}px`;
+                    element.style.height = `${size}px`;
+                    element.style.left = `${Math.random() * 100}vw`;
+                    element.style.top = `${Math.random() * 100}vh`;
+                    if (i % 2 === 0) element.classList.add('pulse');
+                }
+                else if (decor.type === 'sparkle') {
+                    element.className = 'sparkle';
+                    element.style.left = `${Math.random() * 100}vw`;
+                    element.style.top = `${Math.random() * 100}vh`;
+                    if (i % 4 === 0) element.classList.add('pulse');
+                }
+
+                document.body.appendChild(element);
+            }
+        });
+    }
+
+    createDecorations();
+
+    document.addEventListener('click', function(e) {
+
+        if (!e.target.classList.contains('button')) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💙';
+            heart.style.fontSize = '25px';
+            heart.style.left = `${e.clientX - 12}px`;
+            heart.style.top = `${e.clientY - 12}px`;
+            heart.style.opacity = '0.8';
+            heart.style.transition = 'all 1s ease';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.opacity = '0';
+                heart.style.transform = 'scale(2)';
+            }, 100);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1100);
+        }
+    });
+</script>
+</body>
+</html>
